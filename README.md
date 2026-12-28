@@ -21,7 +21,7 @@ The last Graphtec driver for these plotters dates from 2009. On the Windows 11 P
 ### Installation
 
 1. In Inkscape, open **Edit > Preferences > System** and find the **User extensions** folder. It is usually `%APPDATA%\inkscape\extensions`.
-2. Copy `craftrobo.inx`, `craftrobo.py` and `graphtec_usb.py` into that folder.
+2. Copy `craftrobo.inx`, `craftrobo.py`, `graphtec_usb.py` and the whole `locale` folder into that folder.
 3. Restart Inkscape.
 
 The plotter must use the standard Windows driver `usbprint`. If you replaced it with Zadig, remove that driver in Device Manager and reconnect the plotter.
@@ -30,27 +30,28 @@ The plotter must use the standard Windows driver `usbprint`. If you replaced it 
 
 1. Use an A4 portrait document. Convert text to paths first (**Path > Object to Path**).
 2. Switch the plotter on and load a full A4 sheet.
-3. Open the extension: **Extensions > Плоттер > Craft ROBO (USB)**.
-4. Apply it with "Отправить на плоттер" (Send to plotter) unchecked. This only shows the number of paths and their size.
+3. Open the extension: **Extensions > Plotter > Craft ROBO (USB)**.
+4. Apply it with **Send to plotter** unchecked. This only shows the number of paths and their size.
 5. Check that box and apply again. **Cutting starts immediately.** Inkscape remembers the box, so uncheck it afterwards.
 
 If objects are selected, only they are cut. Otherwise all visible paths are cut. Start with low force on scrap material. `examples/test-20mm.svg` is a good first test.
 
 ### Settings
 
-The dialog is in Russian:
-
-| Label | Meaning |
+| Setting | Values |
 |---|---|
-| Отправить на плоттер | Send to plotter (unchecked: check only) |
-| Инструмент: Нож / Перо | Tool: knife / pen |
-| Скорость | Speed, 1 to 10 |
-| Нажим | Force, 1 to 33 |
-| Число проходов | Number of passes |
-| Длина загруженного листа, мм | Length of the loaded sheet, mm |
-| Сдвиг вправо / вниз, мм | Shift right / down, mm |
-| Отразить слева направо / сверху вниз | Flip horizontally / vertically |
-| Разрешить непроверенную модель | Allow an untested model |
+| Tool | Knife or pen |
+| Speed | 1 to 10 |
+| Force | 1 to 33 |
+| Number of passes | 1 to 5 |
+| Length of the loaded sheet | In mm. The extension refuses to cut if the sheet is too short. |
+| Shift right, shift down | In mm, to correct the position on the sheet |
+| Flip horizontally, flip vertically | Mirrors the drawing |
+| Allow an untested model | Required for every model except CC330L-20 |
+
+### Language
+
+The extension follows the language of the Inkscape interface: Russian if Inkscape is in Russian, English otherwise. To add a language, copy `locale/ru/LC_MESSAGES/craftrobo.po` to a folder for the new language, translate it, and run `python tools/build_translations.py`.
 
 ### If the plotter does not start (code 10)
 
@@ -66,6 +67,10 @@ Windows may fail to start the plotter after it has been switched off and on. The
 
 The command sequence was checked against [Robocut](https://github.com/alpharesearch/robocut). This project is not affiliated with Graphtec. Use it at your own risk.
 
+### License
+
+[MIT](LICENSE)
+
 ---
 
 ## Русский
@@ -79,7 +84,7 @@ The command sequence was checked against [Robocut](https://github.com/alpharesea
 ### Установка
 
 1. В Inkscape откройте **Правка > Параметры > Система** и найдите папку **«Расширения пользователя»**. Обычно это `%APPDATA%\inkscape\extensions`.
-2. Скопируйте в неё `craftrobo.inx`, `craftrobo.py` и `graphtec_usb.py`.
+2. Скопируйте в неё `craftrobo.inx`, `craftrobo.py`, `graphtec_usb.py` и всю папку `locale`.
 3. Перезапустите Inkscape.
 
 Плоттер должен работать на штатном драйвере Windows `usbprint`. Если вы заменили его через Zadig, удалите тот драйвер в Диспетчере устройств и переподключите плоттер.
@@ -94,6 +99,10 @@ The command sequence was checked against [Robocut](https://github.com/alpharesea
 
 Для нового материала начинайте с малого нажима на ненужном листе.
 
+### Язык
+
+Если интерфейс Inkscape русский, расширение тоже на русском, иначе на английском.
+
 ### Код 10
 
 Если Windows не смогла запустить плоттер, расширение предложит настроить его заново. Для этого нужны права администратора. **Если перенастройка удалась, сразу начнётся резка.**
@@ -104,4 +113,4 @@ The command sequence was checked against [Robocut](https://github.com/alpharesea
 - Резки по меткам нет.
 - Текст, клоны и картинки пропускаются.
 
-Проект не связан с Graphtec. Используйте на свой риск.
+Проект не связан с Graphtec. Используйте на свой риск. Лицензия: [MIT](LICENSE).

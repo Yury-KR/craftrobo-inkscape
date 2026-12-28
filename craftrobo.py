@@ -4,6 +4,8 @@
 Talks to the plotter directly over USB: no Graphtec driver, no printer queue.
 """
 import ctypes
+import gettext
+import os
 import re
 
 import inkex
@@ -21,6 +23,19 @@ PAGE_W, PAGE_H = 210.0, 297.0
 LEFT, TOP = 10.0, 5.0         # page margins outside the cutting area, mm
 FLATNESS = 0.02               # mm
 END_RESERVE = 27.0            # paper behind the last cut, mm; A4 tested down to 270 mm
+
+
+def load_translation():
+    """Use the language of the Inkscape interface; English if there is no translation."""
+    folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "locale")
+    languages = None              # Inkscape passes its language in LANGUAGE
+    if not os.environ.get("LANGUAGE"):
+        code = ctypes.windll.kernel32.GetUserDefaultUILanguage()
+        languages = ["ru" if code & 0x3FF == 0x19 else "en"]
+    return gettext.translation("craftrobo", folder, languages, fallback=True).gettext
+
+
+_ = load_translation()
 ESC, EOT, ETX = "\x1b", "\x04", "\x03"
 
 
@@ -29,7 +44,7 @@ def build(polylines, speed, force, knife, passes):
     out = [f"{ESC}{EOT}!{speed}{ETX}FX{force}{ETX}FC{18 if knife else 0}{ETX}",
            f"FU{HEIGHT},{WIDTH}{ETX}FM0{ETX}TB50,1{ETX}FO{HEIGHT}{ETX}",
            f"&100,100,100,\\0,0,Z{WIDTH},{HEIGHT},L0"]
-    for _ in range(passes):
+    for _pass in range(passes):
         for line in polylines:
             out.append(",M%d,%d" % line[0])
             out.extend(",D%d,%d" % p for p in line[1:])
@@ -43,26 +58,29 @@ def connect():
     if not paths:
         present = usb.plugged()
         if not present:
-            raise inkex.AbortExtension("Плоттер не найден. Проверьте питание и USB-кабель.")
+            raise inkex.AbortExtension(_("Plotter not found. Check the power and the USB cable."))
         name, problem, service = present[0]
         if service != "usbprint":
-            raise inkex.AbortExtension(
-                f"Для плоттера установлен драйвер «{service or 'нет'}» вместо штатного "
-                "«usbprint» (возможно, через Zadig). Удалите его в Диспетчере устройств "
-                "вместе с файлами драйвера и переподключите плоттер.")
-        question = (f"Windows не смогла запустить плоттер (код {problem}). Настроить его заново?\n\n"
-                    "Windows спросит разрешение администратора.")
+            raise inkex.AbortExtension(_(
+                "The plotter uses the driver \"{driver}\" instead of the standard driver "
+                "\"usbprint\" (possibly because of Zadig). Remove it in Device Manager together "
+                "with its driver files, then reconnect the plotter."
+            ).format(driver=service or "-"))
+        question = _(
+            "Windows could not start the plotter (code {code}). Set it up again?\n\n"
+            "Windows will ask for administrator rights. Cutting starts right after a "
+            "successful repair.").format(code=problem)
         if ctypes.windll.user32.MessageBoxW(None, question, "Craft ROBO", 0x10031) != 1:
-            raise inkex.AbortExtension("Плоттер не на связи. Ничего не отправлено.")
+            raise inkex.AbortExtension(_("The plotter is not connected. Nothing was sent."))
         if not usb.repair(name):
-            raise inkex.AbortExtension("Разрешение не получено. Ничего не отправлено.")
+            raise inkex.AbortExtension(_("Permission was not given. Nothing was sent."))
         paths = usb.find()
         if not paths:
-            raise inkex.AbortExtension(
-                "Перенастройка не помогла. Выключите плоттер, перезагрузите компьютер "
-                "и включите плоттер после входа в Windows.")
+            raise inkex.AbortExtension(_(
+                "The repair did not help. Switch the plotter off, restart the computer "
+                "and switch the plotter on after signing in to Windows."))
     if len(paths) > 1:
-        raise inkex.AbortExtension("Подключено несколько плоттеров Graphtec. Оставьте один.")
+        raise inkex.AbortExtension(_("Several Graphtec plotters are connected. Leave only one."))
     return paths[0]
 
 
@@ -73,25 +91,27 @@ def send(data, untested):
             found = re.search(r"(?:MODEL|MDL):([^;]*)", dev.ident())
             model = found.group(1).strip() if found else ""
             if not re.match(r"CC\d", model):
-                raise inkex.AbortExtension(f"Модель «{model or 'неизвестна'}» не поддерживается.")
-            if model not in TESTED and not untested:
                 raise inkex.AbortExtension(
-                    f"Модель {model} ещё не проверена. Чтобы попробовать, включите "
-                    "«Разрешить непроверенную модель» и возьмите ненужный лист.")
+                    _("The model \"{model}\" is not supported.").format(model=model or "?"))
+            if model not in TESTED and not untested:
+                raise inkex.AbortExtension(_(
+                    "The model {model} has not been tested yet. To try it, check \"Allow an "
+                    "untested model\" and use a scrap sheet.").format(model=model))
             state = dev.status()
             if state != b"0":
                 raise inkex.AbortExtension({
-                    b"1": "Плоттер занят. Дождитесь окончания.",
-                    b"2": "Лист не загружен. Загрузите лист и повторите.",
-                }.get(state, f"Плоттер не готов (ответ: {state}).") + " Ничего не отправлено.")
+                    b"1": _("The plotter is busy. Wait until it has finished."),
+                    b"2": _("No sheet is loaded. Load a sheet and try again."),
+                }.get(state, _("The plotter is not ready (answer: {answer}).").format(answer=state))
+                    + " " + _("Nothing was sent."))
             for start in range(0, len(data), CHUNK):
                 part = data[start:start + CHUNK]
                 if dev.write(part, WRITE_TIMEOUT) != len(part):
-                    raise inkex.AbortExtension("Плоттер перестал принимать данные. "
-                                               "Рисунок вырезан не полностью.")
+                    raise inkex.AbortExtension(_(
+                        "The plotter stopped accepting data. The drawing was not cut completely."))
             return model
     except (OSError, ValueError) as err:
-        raise inkex.AbortExtension(f"Ошибка связи с плоттером: {err}")
+        raise inkex.AbortExtension(_("Connection to the plotter failed: {error}").format(error=err))
 
 
 class CraftRobo(inkex.EffectExtension):
@@ -140,9 +160,9 @@ class CraftRobo(inkex.EffectExtension):
         mm = 25.4 / 96
         sx, sy = px_w * mm / box[2], px_h * mm / box[3]
         if abs(px_w * mm - PAGE_W) > 1 or abs(px_h * mm - PAGE_H) > 1:
-            raise inkex.AbortExtension(
-                "Нужен лист A4 в книжной ориентации (210 × 297 мм), а в документе "
-                f"{px_w * mm:.0f} × {px_h * mm:.0f} мм.")
+            raise inkex.AbortExtension(_(
+                "The page must be A4 portrait (210 × 297 mm), but the document is "
+                "{width:.0f} × {height:.0f} mm.").format(width=px_w * mm, height=px_h * mm))
 
         lines, skipped = [], 0
         for elem in self.shapes():
@@ -156,8 +176,8 @@ class CraftRobo(inkex.EffectExtension):
             bezier.cspsubdiv(curves, FLATNESS)
             lines += [[node[1] for node in sub] for sub in curves if len(sub) > 1]
         if not lines:
-            raise inkex.AbortExtension("Нет контуров для резки. Текст, клоны и картинки "
-                                       "нужно сначала преобразовать в контур.")
+            raise inkex.AbortExtension(_(
+                "There are no paths to cut. Convert text, clones and images to paths first."))
 
         def place(point):
             x, y = point
@@ -178,17 +198,18 @@ class CraftRobo(inkex.EffectExtension):
         xs = [p[0] for l in job for p in l]
         ys = [p[1] for l in job for p in l]
         if not xs:
-            raise inkex.AbortExtension("Контуры слишком малы для резки.")
+            raise inkex.AbortExtension(_("The paths are too small to cut."))
         if min(xs) < 0 or max(xs) > WIDTH or min(ys) < 0 or max(ys) > HEIGHT:
-            raise inkex.AbortExtension(
-                "Рисунок выходит за область резки 190 × 272 мм (поля: слева и справа 10 мм, "
-                f"сверху {TOP:.0f} мм, снизу {PAGE_H - TOP - HEIGHT / STEPS:.0f} мм). "
-                "Ничего не отправлено.")
+            raise inkex.AbortExtension(_(
+                "The drawing is outside the cutting area (margins: left and right {side:.0f} mm, "
+                "top {top:.0f} mm, bottom {bottom:.0f} mm).").format(
+                    side=LEFT, top=TOP, bottom=END_RESERVE) + " " + _("Nothing was sent."))
         feed = max(ys) / STEPS + TOP
         if feed + END_RESERVE > opt.paper:
-            raise inkex.AbortExtension(
-                f"Лист слишком короткий: рисунок доходит до {feed:.0f} мм, ещё {END_RESERVE:.0f} мм "
-                f"нужно роликам, а длина листа {opt.paper:.0f} мм. Ничего не отправлено.")
+            raise inkex.AbortExtension(_(
+                "The sheet is too short: the drawing reaches {feed:.0f} mm, the rollers need another "
+                "{reserve:.0f} mm, but the sheet is {paper:.0f} mm long.").format(
+                    feed=feed, reserve=END_RESERVE, paper=opt.paper) + " " + _("Nothing was sent."))
         # small shapes first, so that holes are cut before their outline
         job.sort(key=lambda l: (max(p[0] for p in l) - min(p[0] for p in l))
                  * (max(p[1] for p in l) - min(p[1] for p in l)))
@@ -197,14 +218,15 @@ class CraftRobo(inkex.EffectExtension):
         if opt.dump:
             with open(opt.dump, "wb") as out:
                 out.write(data)
-        text = (f"Контуров: {len(job)}, размер {(max(xs) - min(xs)) / STEPS:.1f} × "
-                f"{(max(ys) - min(ys)) / STEPS:.1f} мм, проходов: {opt.passes}.")
+        text = _("Paths: {count}, size {width:.1f} × {height:.1f} mm, passes: {passes}.").format(
+            count=len(job), width=(max(xs) - min(xs)) / STEPS,
+            height=(max(ys) - min(ys)) / STEPS, passes=opt.passes)
         if skipped:
-            text += f"\nПропущено объектов (текст, клоны, картинки): {skipped}."
+            text += "\n" + _("Skipped objects (text, clones, images): {count}.").format(count=skipped)
         if opt.send:
-            text += f"\nПередано на плоттер {send(data, opt.untested)}."
+            text += "\n" + _("Sent to the plotter {model}.").format(model=send(data, opt.untested))
         else:
-            text += "\nЭто проверка: на плоттер ничего не отправлено."
+            text += "\n" + _("This was only a check: nothing was sent to the plotter.")
         self.msg(text)
 
 

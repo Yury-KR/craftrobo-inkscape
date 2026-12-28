@@ -1,0 +1,125 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Craft ROBO (USB)"
+msgstr "Craft ROBO (USB)"
+
+msgid "Send to plotter (unchecked: check only)"
+msgstr "Отправить на плоттер (без галочки: только проверка)"
+
+msgid "Tool"
+msgstr "Инструмент"
+
+msgid "Knife"
+msgstr "Нож"
+
+msgid "Pen"
+msgstr "Перо"
+
+msgid "Speed"
+msgstr "Скорость"
+
+msgid "Force"
+msgstr "Нажим"
+
+msgid "Number of passes"
+msgstr "Число проходов"
+
+msgid "Length of the loaded sheet, mm"
+msgstr "Длина загруженного листа, мм"
+
+msgid "Shift right, mm"
+msgstr "Сдвиг вправо, мм"
+
+msgid "Shift down, mm"
+msgstr "Сдвиг вниз, мм"
+
+msgid "Flip horizontally"
+msgstr "Отразить слева направо"
+
+msgid "Flip vertically"
+msgstr "Отразить сверху вниз"
+
+msgid "Allow an untested model (not CC330L-20)"
+msgstr "Разрешить непроверенную модель (не CC330L-20)"
+
+msgid "Plotter"
+msgstr "Плоттер"
+
+msgid "Cuts the paths of the selected objects, or all visible paths if nothing is selected. A4 sheet, portrait. Convert text to paths first."
+msgstr "Режутся контуры выделенных объектов, а если ничего не выделено, всех видимых. Лист A4, книжная ориентация. Текст сначала преобразуйте в контур."
+
+msgid "Plotter not found. Check the power and the USB cable."
+msgstr "Плоттер не найден. Проверьте питание и USB-кабель."
+
+msgid "The plotter uses the driver \"{driver}\" instead of the standard driver \"usbprint\" (possibly because of Zadig). Remove it in Device Manager together with its driver files, then reconnect the plotter."
+msgstr "Для плоттера установлен драйвер «{driver}» вместо штатного «usbprint» (возможно, через Zadig). Удалите его в Диспетчере устройств вместе с файлами драйвера и переподключите плоттер."
+
+msgid "Windows could not start the plotter (code {code}). Set it up again?\n\nWindows will ask for administrator rights. Cutting starts right after a successful repair."
+msgstr "Windows не смогла запустить плоттер (код {code}). Настроить его заново?\n\nWindows спросит разрешение администратора. После успешной настройки сразу начнётся резка."
+
+msgid "The plotter is not connected. Nothing was sent."
+msgstr "Плоттер не на связи. Ничего не отправлено."
+
+msgid "Permission was not given. Nothing was sent."
+msgstr "Разрешение не получено. Ничего не отправлено."
+
+msgid "The repair did not help. Switch the plotter off, restart the computer and switch the plotter on after signing in to Windows."
+msgstr "Перенастройка не помогла. Выключите плоттер, перезагрузите компьютер и включите плоттер после входа в Windows."
+
+msgid "Several Graphtec plotters are connected. Leave only one."
+msgstr "Подключено несколько плоттеров Graphtec. Оставьте один."
+
+msgid "The model \"{model}\" is not supported."
+msgstr "Модель «{model}» не поддерживается."
+
+msgid "The model {model} has not been tested yet. To try it, check \"Allow an untested model\" and use a scrap sheet."
+msgstr "Модель {model} ещё не проверена. Чтобы попробовать, включите «Разрешить непроверенную модель» и возьмите ненужный лист."
+
+msgid "The plotter is busy. Wait until it has finished."
+msgstr "Плоттер занят. Дождитесь окончания."
+
+msgid "No sheet is loaded. Load a sheet and try again."
+msgstr "Лист не загружен. Загрузите лист и повторите."
+
+msgid "The plotter is not ready (answer: {answer})."
+msgstr "Плоттер не готов (ответ: {answer})."
+
+msgid "Nothing was sent."
+msgstr "Ничего не отправлено."
+
+msgid "The plotter stopped accepting data. The drawing was not cut completely."
+msgstr "Плоттер перестал принимать данные. Рисунок вырезан не полностью."
+
+msgid "Connection to the plotter failed: {error}"
+msgstr "Ошибка связи с плоттером: {error}"
+
+msgid "The page must be A4 portrait (210 × 297 mm), but the document is {width:.0f} × {height:.0f} mm."
+msgstr "Нужен лист A4 в книжной ориентации (210 × 297 мм), а в документе {width:.0f} × {height:.0f} мм."
+
+msgid "There are no paths to cut. Convert text, clones and images to paths first."
+msgstr "Нет контуров для резки. Текст, клоны и картинки нужно сначала преобразовать в контур."
+
+msgid "The paths are too small to cut."
+msgstr "Контуры слишком малы для резки."
+
+msgid "The drawing is outside the cutting area (margins: left and right {side:.0f} mm, top {top:.0f} mm, bottom {bottom:.0f} mm)."
+msgstr "Рисунок выходит за область резки (поля: слева и справа {side:.0f} мм, сверху {top:.0f} мм, снизу {bottom:.0f} мм)."
+
+msgid "The sheet is too short: the drawing reaches {feed:.0f} mm, the rollers need another {reserve:.0f} mm, but the sheet is {paper:.0f} mm long."
+msgstr "Лист слишком короткий: рисунок доходит до {feed:.0f} мм, ещё {reserve:.0f} мм нужно роликам, а длина листа {paper:.0f} мм."
+
+msgid "Paths: {count}, size {width:.1f} × {height:.1f} mm, passes: {passes}."
+msgstr "Контуров: {count}, размер {width:.1f} × {height:.1f} мм, проходов: {passes}."
+
+msgid "Skipped objects (text, clones, images): {count}."
+msgstr "Пропущено объектов (текст, клоны, картинки): {count}."
+
+msgid "Sent to the plotter {model}."
+msgstr "Передано на плоттер {model}."
+
+msgid "This was only a check: nothing was sent to the plotter."
+msgstr "Это проверка: на плоттер ничего не отправлено."

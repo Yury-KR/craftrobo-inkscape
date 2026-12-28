@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+<inkscape-extension translationdomain="craftrobo" xmlns="http://www.inkscape.org/namespace/inkscape/extension">
   <name>Craft ROBO (USB)</name>
   <id>local.craftrobo.usb</id>
-  <param name="send" type="bool" gui-text="Отправить на плоттер (без галочки: только проверка)">false</param>
-  <param name="tool" type="optiongroup" appearance="combo" gui-text="Инструмент">
-    <option value="knife">Нож</option>
-    <option value="pen">Перо</option>
+  <param name="send" type="bool" gui-text="Send to plotter (unchecked: check only)">false</param>
+  <param name="tool" type="optiongroup" appearance="combo" gui-text="Tool">
+    <option value="knife">Knife</option>
+    <option value="pen">Pen</option>
   </param>
-  <param name="speed" type="int" min="1" max="10" gui-text="Скорость">2</param>
-  <param name="force" type="int" min="1" max="33" gui-text="Нажим">5</param>
-  <param name="passes" type="int" min="1" max="5" gui-text="Число проходов">1</param>
-  <param name="paper" type="float" min="50" max="1000" precision="0" gui-text="Длина загруженного листа, мм">297</param>
-  <param name="dx" type="float" min="-300" max="300" precision="1" gui-text="Сдвиг вправо, мм">0</param>
-  <param name="dy" type="float" min="-300" max="300" precision="1" gui-text="Сдвиг вниз, мм">0</param>
-  <param name="flipx" type="bool" gui-text="Отразить слева направо">false</param>
-  <param name="flipy" type="bool" gui-text="Отразить сверху вниз">false</param>
-  <param name="untested" type="bool" gui-text="Разрешить непроверенную модель (не CC330L-20)">false</param>
-  <label>Режутся контуры выделенных объектов, а если ничего не выделено, всех видимых. Лист A4, книжная ориентация. Текст сначала преобразуйте в контур.</label>
+  <param name="speed" type="int" min="1" max="10" gui-text="Speed">2</param>
+  <param name="force" type="int" min="1" max="33" gui-text="Force">5</param>
+  <param name="passes" type="int" min="1" max="5" gui-text="Number of passes">1</param>
+  <param name="paper" type="float" min="50" max="1000" precision="0" gui-text="Length of the loaded sheet, mm">297</param>
+  <param name="dx" type="float" min="-300" max="300" precision="1" gui-text="Shift right, mm">0</param>
+  <param name="dy" type="float" min="-300" max="300" precision="1" gui-text="Shift down, mm">0</param>
+  <param name="flipx" type="bool" gui-text="Flip horizontally">false</param>
+  <param name="flipy" type="bool" gui-text="Flip vertically">false</param>
+  <param name="untested" type="bool" gui-text="Allow an untested model (not CC330L-20)">false</param>
+  <label>Cuts the paths of the selected objects, or all visible paths if nothing is selected. A4 sheet, portrait. Convert text to paths first.</label>
   <effect needs-live-preview="false">
     <object-type>all</object-type>
-    <effects-menu><submenu name="Плоттер"/></effects-menu>
+    <effects-menu><submenu name="Plotter"/></effects-menu>
   </effect>
   <script><command location="inx" interpreter="python">craftrobo.py</command></script>
 </inkscape-extension>
