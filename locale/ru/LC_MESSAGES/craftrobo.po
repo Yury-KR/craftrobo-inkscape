@@ -145,9 +145,6 @@ msgstr "Материал закрепите на несущей подложке
 msgid "Test cut: 10 mm square."
 msgstr "Пробный рез: квадрат 10 мм."
 
-msgid "Custom: speed and force from the fields below"
-msgstr "Свои: скорость и нажим из полей ниже"
-
 msgid "Vinyl film with backing (speed 5, force 10, blue cap)"
 msgstr "Виниловая плёнка на подложке (скорость 5, нажим 10, синий колпачок)"
 
@@ -166,8 +163,23 @@ msgstr "Картон (скорость 10, нажим 27, жёлтый колп�
 msgid "Magnetic sheet (speed 3, force 30, red cap)"
 msgstr "Магнитный лист (скорость 3, нажим 30, красный колпачок)"
 
-msgid "Material for the knife"
-msgstr "Материал для ножа"
-
 msgid "Test cut: 10 mm square instead of the drawing"
 msgstr "Пробный рез: квадрат 10 мм вместо рисунка"
+
+msgid "Material"
+msgstr "Материал"
+
+msgid "Ready-made material"
+msgstr "Готовый материал"
+
+msgid "Own settings"
+msgstr "Свои настройки"
+
+msgid "The speed, force and blade cap shown for the material will be used."
+msgstr "Будут использованы скорость, нажим и колпачок, указанные у материала."
+
+msgid "These values are used only while this tab is open."
+msgstr "Эти значения действуют, только если открыта эта вкладка."
+
+msgid "Choose a material."
+msgstr "Выберите материал."

@@ -4,21 +4,28 @@
   <id>local.craftrobo.usb</id>
   <param name="send" type="bool" gui-text="Send to plotter (unchecked: check only)">false</param>
   <param name="test" type="bool" gui-text="Test cut: 10 mm square instead of the drawing">false</param>
-  <param name="tool" type="optiongroup" appearance="combo" gui-text="Tool">
-    <option value="knife">Knife</option>
-    <option value="pen">Pen</option>
+  <param name="mode" type="notebook">
+    <page name="preset" gui-text="Ready-made material">
+      <param name="preset" type="optiongroup" appearance="combo" gui-text="Material">
+        <option value="vinyl">Vinyl film with backing (speed 5, force 10, blue cap)</option>
+        <option value="label">Film labels with backing (speed 10, force 14, blue cap)</option>
+        <option value="thin">Thin media, plain paper (speed 10, force 2, blue cap)</option>
+        <option value="thick">Thick paper (speed 10, force 27, yellow cap)</option>
+        <option value="card">Card (speed 10, force 27, yellow cap)</option>
+        <option value="magnet">Magnetic sheet (speed 3, force 30, red cap)</option>
+      </param>
+      <label>The speed, force and blade cap shown for the material will be used.</label>
+    </page>
+    <page name="custom" gui-text="Own settings">
+      <param name="tool" type="optiongroup" appearance="combo" gui-text="Tool">
+        <option value="knife">Knife</option>
+        <option value="pen">Pen</option>
+      </param>
+      <param name="speed" type="int" min="1" max="10" gui-text="Speed">2</param>
+      <param name="force" type="int" min="1" max="33" gui-text="Force">5</param>
+      <label>These values are used only while this tab is open.</label>
+    </page>
   </param>
-  <param name="material" type="optiongroup" appearance="combo" gui-text="Material for the knife">
-    <option value="custom">Custom: speed and force from the fields below</option>
-    <option value="vinyl">Vinyl film with backing (speed 5, force 10, blue cap)</option>
-    <option value="label">Film labels with backing (speed 10, force 14, blue cap)</option>
-    <option value="thin">Thin media, plain paper (speed 10, force 2, blue cap)</option>
-    <option value="thick">Thick paper (speed 10, force 27, yellow cap)</option>
-    <option value="card">Card (speed 10, force 27, yellow cap)</option>
-    <option value="magnet">Magnetic sheet (speed 3, force 30, red cap)</option>
-  </param>
-  <param name="speed" type="int" min="1" max="10" gui-text="Speed">2</param>
-  <param name="force" type="int" min="1" max="33" gui-text="Force">5</param>
   <param name="passes" type="int" min="1" max="5" gui-text="Number of passes">1</param>
   <param name="paper" type="float" min="50" max="1000" precision="0" gui-text="Length of the loaded sheet, mm">297</param>
   <param name="dx" type="float" min="-300" max="300" precision="1" gui-text="Shift right, mm">0</param>

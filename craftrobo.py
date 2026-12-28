@@ -131,7 +131,8 @@ class CraftRobo(inkex.EffectExtension):
         pars.add_argument("--send", type=inkex.Boolean, default=False)
         pars.add_argument("--test", type=inkex.Boolean, default=False)
         pars.add_argument("--tool", default="knife")
-        pars.add_argument("--material", default="custom")
+        pars.add_argument("--mode", default="preset")  # the open tab
+        pars.add_argument("--preset", default="vinyl")
         pars.add_argument("--speed", type=int, default=2)
         pars.add_argument("--force", type=int, default=5)
         pars.add_argument("--passes", type=int, default=1)
@@ -204,10 +205,14 @@ class CraftRobo(inkex.EffectExtension):
             opt.flipx = opt.flipy = False
         else:
             lines, skipped = self.drawing()
-        knife = opt.tool == "knife"
-        speed, force, cap, carrier = opt.speed, opt.force, None, False
-        if knife and opt.material != "custom":
-            speed, force, cap, carrier = MATERIALS[opt.material]
+        if opt.mode == "custom":
+            knife = opt.tool == "knife"
+            speed, force, cap, carrier = opt.speed, opt.force, None, False
+        elif opt.preset in MATERIALS:
+            knife = True
+            speed, force, cap, carrier = MATERIALS[opt.preset]
+        else:
+            raise inkex.AbortExtension(_("Choose a material.") + " " + _("Nothing was sent."))
 
         def place(point):
             x, y = point
