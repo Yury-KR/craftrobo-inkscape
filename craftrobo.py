@@ -36,6 +36,18 @@ def load_translation():
 
 
 _ = load_translation()
+# material: speed, force, blade cap, carrier sheet needed
+# Speed and force come from the MEDIA table of inkscape-silhouette, caps and carrier
+# sheet from the Graphtec CC300/CC330 manual. Only vinyl is tested on a CC330L-20.
+MATERIALS = {
+    "vinyl": (5, 10, "blue", False),
+    "label": (10, 14, "blue", False),
+    "thin": (10, 2, "blue", True),
+    "thick": (10, 27, "yellow", True),
+    "card": (10, 27, "yellow", True),
+    "magnet": (3, 30, "red", True),
+}
+CAPS = {"blue": _("blue"), "yellow": _("yellow"), "red": _("red")}
 ESC, EOT, ETX = "\x1b", "\x04", "\x03"
 
 
@@ -117,7 +129,9 @@ def send(data, untested):
 class CraftRobo(inkex.EffectExtension):
     def add_arguments(self, pars):
         pars.add_argument("--send", type=inkex.Boolean, default=False)
+        pars.add_argument("--test", type=inkex.Boolean, default=False)
         pars.add_argument("--tool", default="knife")
+        pars.add_argument("--material", default="custom")
         pars.add_argument("--speed", type=int, default=2)
         pars.add_argument("--force", type=int, default=5)
         pars.add_argument("--passes", type=int, default=1)
@@ -151,8 +165,9 @@ class CraftRobo(inkex.EffectExtension):
                     seen.add(elem)
                     yield elem
 
-    def effect(self):
-        opt, svg = self.options, self.svg
+    def drawing(self):
+        """Return the paths of the document in mm and the number of skipped objects."""
+        svg = self.svg
         box = svg.get_viewbox()
         px_w, px_h = svg.viewport_width, svg.viewport_height
         if not box or not box[2] or not box[3]:
@@ -178,6 +193,21 @@ class CraftRobo(inkex.EffectExtension):
         if not lines:
             raise inkex.AbortExtension(_(
                 "There are no paths to cut. Convert text, clones and images to paths first."))
+
+        return lines, skipped
+
+    def effect(self):
+        opt = self.options
+        if opt.test:
+            # 10 mm square near the top left corner; the shifts move it to a fresh spot
+            lines, skipped = [[(20, 15), (30, 15), (30, 25), (20, 25), (20, 15)]], 0
+            opt.flipx = opt.flipy = False
+        else:
+            lines, skipped = self.drawing()
+        knife = opt.tool == "knife"
+        speed, force, cap, carrier = opt.speed, opt.force, None, False
+        if knife and opt.material != "custom":
+            speed, force, cap, carrier = MATERIALS[opt.material]
 
         def place(point):
             x, y = point
@@ -214,13 +244,20 @@ class CraftRobo(inkex.EffectExtension):
         job.sort(key=lambda l: (max(p[0] for p in l) - min(p[0] for p in l))
                  * (max(p[1] for p in l) - min(p[1] for p in l)))
 
-        data = build(job, opt.speed, opt.force, opt.tool == "knife", opt.passes)
+        data = build(job, speed, force, knife, opt.passes)
         if opt.dump:
             with open(opt.dump, "wb") as out:
                 out.write(data)
         text = _("Paths: {count}, size {width:.1f} × {height:.1f} mm, passes: {passes}.").format(
             count=len(job), width=(max(xs) - min(xs)) / STEPS,
             height=(max(ys) - min(ys)) / STEPS, passes=opt.passes)
+        if opt.test:
+            text = _("Test cut: 10 mm square.") + "\n" + text
+        text += "\n" + _("Speed {speed}, force {force}.").format(speed=speed, force=force)
+        if cap:
+            text += " " + _("Use the {cap} blade cap.").format(cap=CAPS[cap])
+        if carrier:
+            text += " " + _("Put the material on the carrier sheet.")
         if skipped:
             text += "\n" + _("Skipped objects (text, clones, images): {count}.").format(count=skipped)
         if opt.send:

@@ -123,3 +123,51 @@ msgstr "Передано на плоттер {model}."
 
 msgid "This was only a check: nothing was sent to the plotter."
 msgstr "Это проверка: на плоттер ничего не отправлено."
+
+msgid "blue"
+msgstr "синий"
+
+msgid "yellow"
+msgstr "жёлтый"
+
+msgid "red"
+msgstr "красный"
+
+msgid "Speed {speed}, force {force}."
+msgstr "Скорость {speed}, нажим {force}."
+
+msgid "Use the {cap} blade cap."
+msgstr "Нужен {cap} колпачок ножа."
+
+msgid "Put the material on the carrier sheet."
+msgstr "Материал закрепите на несущей подложке."
+
+msgid "Test cut: 10 mm square."
+msgstr "Пробный рез: квадрат 10 мм."
+
+msgid "Custom: speed and force from the fields below"
+msgstr "Свои: скорость и нажим из полей ниже"
+
+msgid "Vinyl film with backing (speed 5, force 10, blue cap)"
+msgstr "Виниловая плёнка на подложке (скорость 5, нажим 10, синий колпачок)"
+
+msgid "Film labels with backing (speed 10, force 14, blue cap)"
+msgstr "Плёночные этикетки на подложке (скорость 10, нажим 14, синий колпачок)"
+
+msgid "Thin media, plain paper (speed 10, force 2, blue cap)"
+msgstr "Тонкий материал, обычная бумага (скорость 10, нажим 2, синий колпачок)"
+
+msgid "Thick paper (speed 10, force 27, yellow cap)"
+msgstr "Плотная бумага (скорость 10, нажим 27, жёлтый колпачок)"
+
+msgid "Card (speed 10, force 27, yellow cap)"
+msgstr "Картон (скорость 10, нажим 27, жёлтый колпачок)"
+
+msgid "Magnetic sheet (speed 3, force 30, red cap)"
+msgstr "Магнитный лист (скорость 3, нажим 30, красный колпачок)"
+
+msgid "Material for the knife"
+msgstr "Материал для ножа"
+
+msgid "Test cut: 10 mm square instead of the drawing"
+msgstr "Пробный рез: квадрат 10 мм вместо рисунка"

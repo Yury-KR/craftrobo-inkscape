@@ -41,13 +41,30 @@ If objects are selected, only they are cut. Otherwise all visible paths are cut.
 | Setting | Values |
 |---|---|
 | Tool | Knife or pen |
-| Speed | 1 to 10 |
-| Force | 1 to 33 |
+| Material for the knife | A preset, or **Custom** to use the speed and force fields |
+| Test cut | Cuts a 10 mm square instead of the drawing. Use the shifts to move it to a fresh spot. |
+| Speed | 1 to 10, used only with **Custom** or the pen |
+| Force | 1 to 33, used only with **Custom** or the pen |
 | Number of passes | 1 to 5 |
 | Length of the loaded sheet | In mm. The extension refuses to cut if the sheet is too short. |
 | Shift right, shift down | In mm, to correct the position on the sheet |
 | Flip horizontally, flip vertically | Mirrors the drawing |
 | Allow an untested model | Required for every model except CC330L-20 |
+
+### Materials
+
+| Material | Speed | Force | Blade cap | Carrier sheet |
+|---|---|---|---|---|
+| Vinyl film with backing (tested) | 5 | 10 | blue | no |
+| Film labels with backing | 10 | 14 | blue | no |
+| Thin media, plain paper | 10 | 2 | blue | yes |
+| Thick paper | 10 | 27 | yellow | yes |
+| Card | 10 | 27 | yellow | yes |
+| Magnetic sheet | 3 | 30 | red | yes |
+
+**Only the vinyl preset has been tested on a CC330L-20, with one kind of film. The others are starting values.** Speed and force come from [inkscape-silhouette](https://github.com/fablabnbg/inkscape-silhouette), which supports related cutters. The caps and the use of the carrier sheet follow the [Graphtec CC300/CC330 manual](https://www.manualslib.com/manual/1091084/Graphtec-Cc300-20-Craft-Robo.html). A carrier sheet is always needed if you cut right through the material, or if it has no backing.
+
+Make a test cut on every new material. The setting is right if the material is cut cleanly and the blade leaves only faint traces on the backing. If it is not, choose **Custom** and change the force by 1 or 2.
 
 ### Language
 
@@ -98,6 +115,19 @@ The command sequence was checked against [Robocut](https://github.com/alpharesea
 5. Поставьте галочку и примените ещё раз. **Резка начнётся сразу.** Inkscape запоминает галочку, поэтому потом снимите её.
 
 Для нового материала начинайте с малого нажима на ненужном листе.
+
+### Материалы
+
+| Материал | Скорость | Нажим | Колпачок ножа | Несущая подложка |
+|---|---|---|---|---|
+| Виниловая плёнка на подложке (проверено) | 5 | 10 | синий | нет |
+| Плёночные этикетки на подложке | 10 | 14 | синий | нет |
+| Тонкий материал, обычная бумага | 10 | 2 | синий | да |
+| Плотная бумага | 10 | 27 | жёлтый | да |
+| Картон | 10 | 27 | жёлтый | да |
+| Магнитный лист | 3 | 30 | красный | да |
+
+**На CC330L-20 проверен только винил, на одном виде плёнки. Остальные значения начальные.** Для нового материала сделайте пробный рез. Настройка верна, если материал прорезан чисто, а на подложке остались лишь слабые следы. Если нет, выберите «Свои» и меняйте нажим на 1–2.
 
 ### Язык
 
